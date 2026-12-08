@@ -1,3 +1,4 @@
+import argparse
 import glob
 import os
 import sys
@@ -15,7 +16,7 @@ from tensorflow.keras.layers import Reshape
 from tensorflow.keras.models import Sequential
 from tensorflow.keras.optimizers import Adam
 import pickle as pkl
-#import sounddevice as sd
+import sounddevice as sd
 import pyaudio
 from sklearn.preprocessing import StandardScaler
 
@@ -38,8 +39,14 @@ def extract_features(file_name):
     return mfccs,chroma,mel,contrast,tonnetz
 
 
+# 학습된 Keras 모델 경로. 기본값은 기존 개발 PC 경로이며 --model로 바꿀 수 있다.
+DEFAULT_MODEL_PATH = r'C:\test\cnn_test\my_model.h5'
+parser = argparse.ArgumentParser(description="마이크 입력을 2.5초 단위로 녹음해 소리 종류를 분류합니다.")
+parser.add_argument("--model", default=DEFAULT_MODEL_PATH, help=f"Keras 모델(.h5) 경로 (기본: {DEFAULT_MODEL_PATH})")
+args = parser.parse_args()
+
 # Load the saved model
-model = tf.keras.models.load_model(r'C:\test\cnn_test\my_model.h5')
+model = tf.keras.models.load_model(args.model)
 # Define the labels
 labels = ['air_conditioner', 'car_horn', 'children_playing', 'dog_bark', 'drilling', 'engine_idling', 'gun_shot', 'jackhammer', 'siren', 'street_music']
 
