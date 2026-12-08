@@ -42,13 +42,13 @@ cnn-new/
 ├── cnn_pc_up.py          # CNN 모델 업그레이드 버전
 ├── cnn_pre.py            # CNN 전처리
 │
-├── ciass.py              # 분류기
-├── classiPi.py           # 라즈베리파이용 분류기
+├── ciass.py              # 실시간 마이크 분류기 (PyTorch .pth 모델, 시리얼 출력 선택)
+├── classiPi.py           # 라즈베리파이용 실시간 분류기 (Keras .h5 모델)
 │
-├── prepare_datasets.py   # 데이터셋 준비
-├── quick_start.py        # 빠른 시작 가이드
-├── setup_guide.py        # 설정 가이드
-├── nvi.py                # NVIDIA GPU 설정
+├── prepare_datasets.py   # FSD50K 차량 클래스 추출·리샘플링 함수 정의 (실행만으로는 처리하지 않음)
+├── quick_start.py        # 빠른 시작 예제 (저장소에 없는 advanced_audio_classifier 모듈 필요)
+├── setup_guide.py        # 설정 가이드 (저장소에 없는 advanced_audio_classifier 모듈 필요)
+├── nvi.py                # SONYC-UST annotations.csv 구조 분석
 └── LICENSE
 ```
 
@@ -64,15 +64,22 @@ cnn-new/
 
 ### 1. 환경 설정
 
+스크립트마다 사용하는 프레임워크가 다르며, 저장소에 의존성 파일(`requirements.txt`)은 없습니다. 아래 패키지 목록은 각 스크립트의 import 기준이며 버전은 검증하지 않았습니다.
+
+- TensorFlow/Keras: `train.py`, `trainModel.py`, `newtrain.py`, `classiPi.py`, `cnn_pc.py`, `cnn_pre.py`
+- PyTorch/torchaudio: `4trian.py`, `imtrain.py`, `newtrain2.py`, `ciass.py`, `cnn_pc2.py`, `cnn_pc3.py`, `cnn_pc33.py`, `cnn_pc4.py`, `cnn_pc_up.py`
+
+`train.py` 실행 예:
+
 ```bash
-pip install torch librosa numpy pandas matplotlib soundfile
+pip install tensorflow librosa numpy pandas scikit-learn
 ```
 
 ### 2. 데이터셋 준비
 
-```bash
-python prepare_datasets.py
-```
+`prepare_datasets.py`는 FSD50K용 함수(`prepare_fsd50k_vehicle_classes`, `resample_audio`)만 정의하므로, 직접 실행해도 데이터를 처리하지 않습니다. 필요하면 다른 코드에서 import해 호출합니다.
+
+`train.py`는 UrbanSound8K를 코드에 적힌 경로(`C:\test\UrbanSound8K\...`)에서 읽으므로, 실행 전에 이 경로를 실제 데이터셋 위치로 바꿔야 합니다.
 
 ### 3. 모델 학습
 
@@ -83,8 +90,10 @@ python train.py
 ### 4. 분류 실행
 
 ```bash
-python ciass.py --audio your_audio.wav
+python ciass.py
 ```
+
+`ciass.py`는 명령행 인자를 받지 않고, 마이크(PyAudio) 입력을 실시간으로 분류합니다. 모델 경로(`./saved_models/vehicle_audio_balanced_with_sonyc_best.pth`), 감지할 클래스, 시리얼 포트는 `main()` 안의 변수로 바꿉니다. `torch`, `torchaudio`, `pyaudio`, `pyserial`이 필요합니다.
 
 ## 성능 수치에 대한 주의
 
@@ -107,8 +116,10 @@ UrbanSound8K는 원본 녹음에서 잘린 관련 오디오 조각이 서로 다
 ## Raspberry Pi 배포
 
 ```bash
-python classiPi.py
+python classiPi.py --model path/to/my_model.h5
 ```
+
+`--model`을 생략하면 코드의 기본 경로(`C:\test\cnn_test\my_model.h5`)를 씁니다. 녹음에는 `sounddevice`가 필요합니다.
 
 현재 저장소에는 Raspberry Pi용 코드가 있으나, 모델 크기·지연시간·메모리 사용량·전력 소비량에 대한 표준화된 벤치마크는 아직 포함되어 있지 않습니다.
 

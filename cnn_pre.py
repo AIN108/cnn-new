@@ -146,16 +146,6 @@ class FullScreenImage(QMainWindow):
             self.close()
 
 
-def update_image():
-    global window
-    if not q.empty():
-        image_path = q.get()
-        if not window:
-            window = FullScreenImage()
-            window.show()
-        window.update_image(image_path)
-
-
 def audio_collecting_thread(label_to_image, df, model, q):
     CHUNK = 1024
     FORMAT = pyaudio.paFloat32
