@@ -79,7 +79,16 @@ pip install tensorflow librosa numpy pandas scikit-learn
 
 `prepare_datasets.py`는 FSD50K용 함수(`prepare_fsd50k_vehicle_classes`, `resample_audio`)만 정의하므로, 직접 실행해도 데이터를 처리하지 않습니다. 필요하면 다른 코드에서 import해 호출합니다.
 
-`train.py`는 UrbanSound8K를 코드에 적힌 경로(`C:\test\UrbanSound8K\...`)에서 읽으므로, 실행 전에 이 경로를 실제 데이터셋 위치로 바꿔야 합니다.
+데이터셋 위치는 환경변수로 지정합니다. 설정하지 않으면 코드의 기본 경로를 씁니다.
+
+| 환경변수 | 기본값 | 사용하는 스크립트 |
+|---|---|---|
+| `URBANSOUND8K_ROOT` | `C:\test\UrbanSound8K` (메타데이터는 `<ROOT>\UrbanSound8K\metadata\UrbanSound8K.csv`, 오디오는 `<ROOT>\audio`) | `train.py`, `trainModel.py`, `newtrain.py` |
+| `CNN_DATA_ROOT` | `C:\cnn\cnn_test` (`UrbanSound8K`, `ESC-50-master`, `FSD50`, `SONYC` 하위 폴더) | `4trian.py`, `imtrain.py`, `newtrain2.py`, `nvi.py` |
+
+```bash
+URBANSOUND8K_ROOT=/data/UrbanSound8K python train.py
+```
 
 ### 3. 모델 학습
 

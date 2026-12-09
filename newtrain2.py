@@ -37,10 +37,12 @@ print(f"🖥️ Device: {device}")
 
 # ========================= Config =========================
 class Config:
-    URBANSOUND_PATH = r'C:\cnn\cnn_test\UrbanSound8K'
-    ESC50_PATH = r'C:\cnn\cnn_test\ESC-50-master'
-    FSD50K_PATH = r'C:\cnn\cnn_test\FSD50'
-    SONYC_PATH = r'C:\cnn\cnn_test\SONYC'
+    # 데이터셋들이 들어 있는 상위 폴더. 환경변수 CNN_DATA_ROOT로 바꿀 수 있다 (기본값은 기존 경로)
+    DATA_ROOT = os.environ.get('CNN_DATA_ROOT', r'C:\cnn\cnn_test')
+    URBANSOUND_PATH = os.path.join(DATA_ROOT, 'UrbanSound8K')
+    ESC50_PATH = os.path.join(DATA_ROOT, 'ESC-50-master')
+    FSD50K_PATH = os.path.join(DATA_ROOT, 'FSD50')
+    SONYC_PATH = os.path.join(DATA_ROOT, 'SONYC')
 
     PRIMARY_TARGETS = [1, 5, 8]
 

@@ -47,9 +47,11 @@ class Config:
     """
 
     # ===== 데이터셋 경로 =====
-    URBANSOUND_PATH = r'C:\cnn\cnn_test\UrbanSound8K'  # UrbanSound8K 데이터셋 루트 경로
-    ESC50_PATH = r'C:\cnn\cnn_test\ESC-50-master'      # ESC-50 데이터셋 루트 경로
-    FSD50K_PATH = r'C:\cnn\cnn_test\FSD50'             # FSD50K 데이터셋 루트 경로
+    # 데이터셋들이 들어 있는 상위 폴더. 환경변수 CNN_DATA_ROOT로 바꿀 수 있다 (기본값은 기존 경로)
+    DATA_ROOT = os.environ.get('CNN_DATA_ROOT', r'C:\cnn\cnn_test')
+    URBANSOUND_PATH = os.path.join(DATA_ROOT, 'UrbanSound8K')  # UrbanSound8K 데이터셋 루트 경로
+    ESC50_PATH = os.path.join(DATA_ROOT, 'ESC-50-master')      # ESC-50 데이터셋 루트 경로
+    FSD50K_PATH = os.path.join(DATA_ROOT, 'FSD50')             # FSD50K 데이터셋 루트 경로
 
     # ===== 오디오 신호 처리 설정 =====
     SAMPLE_RATE = 22050        # 샘플링 레이트 (Hz) - 모든 오디오를 이 주파수로 리샘플링
