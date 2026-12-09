@@ -180,8 +180,14 @@ def adjust_class_weights_interactive(computed_weights, class_counts):
 totalRecordCount = 0
 
 
+# UrbanSound8K를 받아 둔 폴더. 환경변수 URBANSOUND8K_ROOT로 바꿀 수 있다 (기본값은 기존 경로)
+URBANSOUND8K_ROOT = os.environ.get('URBANSOUND8K_ROOT', r'C:\test\UrbanSound8K')
+URBANSOUND8K_METADATA = os.path.join(URBANSOUND8K_ROOT, 'UrbanSound8K', 'metadata', 'UrbanSound8K.csv')
+URBANSOUND8K_AUDIO = os.path.join(URBANSOUND8K_ROOT, 'audio')
+
+
 def importData():
-    data = pd.read_csv(r'C:\test\UrbanSound8K\UrbanSound8K\metadata\UrbanSound8K.csv')
+    data = pd.read_csv(URBANSOUND8K_METADATA)
 
     valid_data = data[['slice_file_name', 'fold', 'classID', 'classname']][data['end'] - data['start'] >= 0.0]
     valid_data['path'] = 'fold' + valid_data['fold'].astype('str') + '/' + valid_data['slice_file_name'].astype('str')
@@ -194,7 +200,7 @@ def importData():
     for row in valid_data.itertuples():
         if totalCount % progressThreashold == 0:
             print('Importing data count:{}'.format(totalCount))
-        y, sr = librosa.load(os.path.join(r'C:\test\UrbanSound8K\audio', row.path), duration=2.97)
+        y, sr = librosa.load(os.path.join(URBANSOUND8K_AUDIO, row.path), duration=2.97)
         class_frequencies[row.classID] += 1
         ps = librosa.feature.melspectrogram(y=y, sr=sr)
 

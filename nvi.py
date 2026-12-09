@@ -2,14 +2,19 @@
 SONYC-UST annotations.csv 구조 분석 스크립트 (수정 버전)
 """
 
+import os
+
 import pandas as pd
 from pathlib import Path
 from collections import Counter
 
+# 데이터셋들이 들어 있는 상위 폴더. 환경변수 CNN_DATA_ROOT로 바꿀 수 있다 (기본값은 기존 경로)
+DATA_ROOT = Path(os.environ.get('CNN_DATA_ROOT', r'C:\cnn\cnn_test'))
+
 def analyze_sonyc_annotations():
     """SONYC annotations.csv 구조 상세 분석"""
 
-    sonyc_path = Path(r'C:\cnn\cnn_test\SONYC')
+    sonyc_path = DATA_ROOT / 'SONYC'
     annotation_file = sonyc_path / 'annotations.csv'
 
     if not annotation_file.exists():

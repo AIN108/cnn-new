@@ -197,9 +197,15 @@ def spec_augment(mel_spectrogram, time_mask_param=20, freq_mask_param=20, num_ma
     return mel_spec
 
 
+# UrbanSound8K를 받아 둔 폴더. 환경변수 URBANSOUND8K_ROOT로 바꿀 수 있다 (기본값은 기존 경로)
+URBANSOUND8K_ROOT = os.environ.get('URBANSOUND8K_ROOT', r'C:\test\UrbanSound8K')
+URBANSOUND8K_METADATA = os.path.join(URBANSOUND8K_ROOT, 'UrbanSound8K', 'metadata', 'UrbanSound8K.csv')
+URBANSOUND8K_AUDIO = os.path.join(URBANSOUND8K_ROOT, 'audio')
+
+
 def importData(apply_augmentation=True):
     """데이터 로딩 및 증강"""
-    data = pd.read_csv(r'C:\test\UrbanSound8K\UrbanSound8K\metadata\UrbanSound8K.csv')
+    data = pd.read_csv(URBANSOUND8K_METADATA)
     valid_data = data[['slice_file_name', 'fold', 'classID', 'classname']][data['end'] - data['start'] >= 0.0]
     valid_data['path'] = 'fold' + valid_data['fold'].astype('str') + '/' + valid_data['slice_file_name'].astype('str')
 
@@ -215,7 +221,7 @@ def importData(apply_augmentation=True):
         if totalCount % 100 == 0:
             print(f'   진행: {totalCount}/{len(valid_data)}', end='\r')
 
-        y, sr = librosa.load(os.path.join(r'C:\test\UrbanSound8K\audio', row.path), duration=2.97, sr=22050)
+        y, sr = librosa.load(os.path.join(URBANSOUND8K_AUDIO, row.path), duration=2.97, sr=22050)
         class_frequencies[row.classID] += 1
 
         ps = librosa.feature.melspectrogram(y=y, sr=sr, n_mels=128, n_fft=2048, hop_length=512, fmax=8000)
